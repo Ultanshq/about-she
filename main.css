@@ -1111,6 +1111,71 @@ body {
           animation: leaf-ans-3 3s linear infinite;
 }
 
+/* Container untuk tombol */
+.button-container {
+    position: fixed;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    opacity: 0; /* Mulai dari transparan */
+    pointer-events: none; /* Tidak bisa diklik saat belum muncul */
+    animation: fadeInButton 1s ease-in forwards;
+    animation-delay: 6s; /* Tombol muncul setelah bunga mekar (± 6 detik) */
+}
+
+/* Styling Tombol Utama */
+.btn-primary {
+    padding: 12px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(45deg, #ff7eb3, #ff758c);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+}
+
+/* Efek Animasi Muncul */
+@keyframes fadeInButton {
+    from {
+        opacity: 0;
+        bottom: 5%;
+    }
+    to {
+        opacity: 1;
+        bottom: 10%;
+        pointer-events: auto; /* Bisa diklik setelah muncul */
+    }
+}
+
+/* Responsif Mobile */
+@media screen and (max-width: 600px) {
+    .btn-primary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        width: 80%; /* Tombol lebih lebar di HP agar mudah ditekan */
+    }
+    
+    .hana-message h1 {
+        font-size: 2rem; /* Menyesuaikan teks judul di mobile */
+    }
+}
+
 @-webkit-keyframes leaf-ans-1 {
   0%, 100% {
     transform: rotate(-5deg) scale(1);
