@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    <title>Surat untuk Vika 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(145deg, #1a0a0a 0%, #2d0f0f 40%, #1a0a0a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        /* Bintang */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 20px 15px;
+        }
+
+        /* ===== JUDUL ===== */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            color: #ff6b8a;
+            text-shadow: 0 0 30px rgba(255, 107, 138, 0.3);
+            margin-bottom: clamp(15px, 3vh, 30px);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .title span {
+            color: #ffb7c5;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            display: block;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SURAT ===== */
+        .letter-container {
+            width: 100%;
+            max-width: 380px;
+            perspective: 1200px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1s;
+            cursor: pointer;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* Saat surat terbuka */
+        .letter.open {
+            transform: rotateX(-8deg) rotateY(2deg) scale(1.02);
+        }
+
+        /* Amplop */
+        .envelope {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f5e6d3, #e8d5c4);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            transition: all 0.6s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 2;
+        }
+
+        /* Tutup amplop (segitiga) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #e8d5c4, #dcc8b5);
+            clip-path: polygon(50% 55%, 0 0, 100% 0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            transform-origin: top center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .letter.open .envelope-flap {
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            transform: rotateX(180deg);
+            opacity: 0.3;
+        }
+
+        /* Segel amplop */
+        .envelope-seal {
+            position: absolute;
+            top: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(35px, 8vw, 50px);
+            height: clamp(35px, 8vw, 50px);
+            background: radial-gradient(circle at 30% 30%, #ff6b8a, #d6305a);
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(214, 48, 90, 0.4), inset 0 -2px 5px rgba(0,0,0,0.1);
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(16px, 4vw, 24px);
+            transition: all 0.5s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .letter.open .envelope-seal {
+            transform: translateX(-50%) scale(0.8);
+            opacity: 0.5;
+            top: 20%;
+        }
+
+        /* Teks di amplop */
+        .envelope-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            color: #8b6b5a;
+            text-align: center;
+            padding: 10px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .envelope-text .heart-icon {
+            font-size: clamp(20px, 5vw, 35px);
+            display: block;
+            margin-top: 5px;
+            animation: pulseHeart 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* ===== ISI SURAT ===== */
+        .letter-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #fdf6ed, #f5ebe0);
+            border-radius: 12px;
+            padding: clamp(20px, 4vw, 35px) clamp(15px, 3vw, 25px);
+            opacity: 0;
+            transform: scale(0.9) rotate(-3deg);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            overflow-y: auto;
+            box-shadow: inset 0 0 30px rgba(139, 107, 90, 0.1);
+        }
+
+        .letter.open .letter-content {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            z-index: 5;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 30px rgba(139, 107, 90, 0.05);
+        }
+
+        /* Efek robekan */
+        .tear-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .tear-effect.active {
+            opacity: 1;
+        }
+
+        .tear-piece {
+            position: absolute;
+            background: linear-gradient(180deg, #fdf6ed, #f5ebe0);
+            border: 1px solid rgba(200, 180, 165, 0.3);
+            animation: tearFall 1.2s ease-in forwards;
+        }
+
+        @keyframes tearFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100px) rotate(20deg) scale(0.8);
+            }
+        }
+
+        /* ===== ISI SURAT ===== */
+        .letter-body {
+            font-family: 'Playfair Display', 'Dancing Script', serif;
+            font-style: italic;
+            color: #4a2c1a;
+            font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+            line-height: 1.8;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .letter-body .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+            color: #d6305a;
+            margin-bottom: 5px;
+        }
+
+        .letter-body .message {
+            font-size: clamp(0.8rem, 2.2vw, 1rem);
+            color: #5a3d2a;
+            line-height: 1.9;
+            max-width: 90%;
+        }
+
+        .letter-body .closing {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #d6305a;
+            margin-top: 5px;
+        }
+
+        .letter-body .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+            color: #8b6b5a;
+            margin-top: 3px;
+        }
+
+        .letter-body .signature span {
+            color: #ff6b8a;
+        }
+
+        /* Petunjuk klik */
+        .click-hint {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: clamp(10px, 2vh, 20px);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 2s;
+            letter-spacing: 2px;
+        }
+
+        .click-hint .arrow {
+            display: inline-block;
+            animation: bounceArrow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+
+        /* ===== BUTTON LANJUT (muncul setelah surat terbuka) ===== */
+        .btn-next-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: clamp(15px, 3vh, 25px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .btn-next-container.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-next {
+            padding: clamp(10px, 2vh, 14px) clamp(25px, 6vw, 45px);
+            background: linear-gradient(45deg, #ff6b8a, #ff1744);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 25px rgba(255, 23, 68, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-next:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== RESPONSIF ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .letter-container {
+                max-width: 320px;
+            }
+            
+            .letter-body .message {
+                font-size: clamp(0.7rem, 2vw, 0.85rem);
+            }
+        }
+
+        @media (max-width: 380px) {
+            .letter-container {
+                max-width: 280px;
+            }
+            
+            .letter-body .greeting {
+                font-size: 1rem;
+            }
+            
+            .letter-body .message {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .letter-container {
+                max-width: 300px;
+            }
+            
+            .title {
+                font-size: 1.6rem;
+                margin-bottom: 10px;
+            }
+            
+            .letter-body .message {
+                font-size: 0.75rem;
+                line-height: 1.6;
+            }
+        }
+
+        /* ===== ANIMASI BINTANG JATUH ===== */
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: shootingStar 2s linear infinite;
+            z-index: 0;
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to left, rgba(255,255,255,0.8), transparent);
+            transform: rotate(-30deg) translateX(30px);
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-200px, 200px) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bintang -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Bintang jatuh -->
+    <div class="shooting-star" style="top:10%;left:70%;animation-delay:0s;"></div>
+    <div class="shooting-star" style="top:20%;left:80%;animation-delay:3s;"></div>
+    <div class="shooting-star" style="top:5%;left:60%;animation-delay:6s;"></div>
+
+    <div class="container">
+        <!-- Judul -->
+        <div class="title">
+            💌 Surat Cinta
+            <span>Untuk Vika Dwi Aprillia</span>
+        </div>
+
+        <!-- Surat -->
+        <div class="letter-container" id="letterContainer">
+            <div class="letter" id="letter">
+                <!-- Amplop -->
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">❤️</div>
+                    <div class="envelope-text">
+                        Klik untuk membuka 💌
+                        <span class="heart-icon">💕</span>
+                    </div>
+                </div>
+
+                <!-- Efek robekan -->
+                <div class="tear-effect" id="tearEffect"></div>
+
+                <!-- Isi surat -->
+                <div class="letter-content" id="letterContent">
+                    <div class="letter-body">
+                        <div class="greeting">🌹 Untuk vika plenger,</div>
+                        <div class="message">
+                           pp apa
+                           pian sungguh mempesona
+                        </div>
+                        <div class="closing">form orang ganteng,</div>
+                        <div class="signature">- <span>Sultan</span> ❤️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Petunjuk -->
+        <div class="click-hint">
+            <span class="arrow">👆</span> Klik amplop untuk membuka <span class="arrow">👆</span>
+        </div>
+
+        <!-- Tombol Lanjut -->
+        <div class="btn-next-container" id="btnNextContainer">
+            <button class="btn-next" onclick="goToPage4()">
+                Lanjut ke Halaman Akhir 💖
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== BINTANG =====
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = Math.min(60, Math.floor(window.innerWidth / 10));
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                star.style.width = (2 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // ===== SURAT =====
+        const letter = document.getElementById('letter');
+        const letterContainer = document.getElementById('letterContainer');
+        const tearEffect = document.getElementById('tearEffect');
+        const btnNextContainer = document.getElementById('btnNextContainer');
+        let isOpen = false;
+        let isTearing = false;
+
+        // Fungsi buka surat
+        function openLetter() {
+            if (isOpen || isTearing) return;
+            isTearing = true;
+
+            // Efek robekan
+            createTearEffect();
+            
+            // Buka surat setelah efek robekan
+            setTimeout(() => {
+                letter.classList.add('open');
+                isOpen = true;
+                isTearing = false;
+                
+                // Tampilkan tombol lanjut
+                setTimeout(() => {
+                    btnNextContainer.classList.add('show');
+                }, 600);
+            }, 800);
+        }
+
+        // Efek robekan
+        function createTearEffect() {
+            const rect = letter.getBoundingClientRect();
+            tearEffect.classList.add('active');
+            tearEffect.innerHTML = '';
+            
+            const pieces = 8;
+            for (let i = 0; i < pieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'tear-piece';
+                
+                const x = (i / pieces) * 100 + (Math.random() * 8 - 4);
+                const y = 20 + Math.random() * 60;
+                const w = 10 + Math.random() * 15;
+                const h = 5 + Math.random() * 15;
+                
+                piece.style.left = x + '%';
+                piece.style.top = y + '%';
+                piece.style.width = w + '%';
+                piece.style.height = h + '%';
+                piece.style.animationDelay = (i * 0.08) + 's';
+                piece.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                piece.style.borderRadius = `${Math.random() * 20}% ${Math.random() * 20}% ${Math.random() * 20}% ${Math.random() * 20}%`;
+                
+                tearEffect.appendChild(piece);
+            }
+            
+            setTimeout(() => {
+                tearEffect.classList.remove('active');
+                tearEffect.innerHTML = '';
+            }, 1500);
+        }
+
+        // Klik surat untuk buka
+        letterContainer.addEventListener('click', openLetter);
+
+        // ===== GO TO PAGE 4 =====
+        function goToPage4() {
+            // Animasi keluar
+            document.querySelector('.container').style.transition = 'all 0.5s ease';
+            document.querySelector('.container').style.opacity = '0';
+            document.querySelector('.container').style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                window.location.href = 'page4.html';
+            }, 600);
+        }
+
+        // ===== RESIZE =====
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const starsContainer = document.getElementById('stars');
+                starsContainer.innerHTML = '';
+                createStars();
+            }, 500);
+        });
+
+        // ===== KEYBOARD SUPPORT =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                openLetter();
+            }
+        });
+
+        // ===== TOUCH SUPPORT =====
+        let touchStartX = 0;
+        let touchStartY = 0;
+        
+        letterContainer.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        
+        letterContainer.addEventListener('touchend', function(e) {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) < 20 && Math.abs(dy) < 20) {
+                openLetter();
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>

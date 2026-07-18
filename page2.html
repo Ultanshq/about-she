@@ -1,100 +1,792 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Hana - My Precious Person</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="page2.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Untuk Vika ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: linear-gradient(145deg, #1a0a0a 0%, #2d0f0f 40%, #1a0a0a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            padding: 10px;
+        }
+
+        /* Bintang jatuh */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            padding: 15px 15px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ===== ANIMASI HATI TEGAK ===== */
+        .heart-container {
+            position: relative;
+            width: min(200px, 50vw);
+            height: min(200px, 50vw);
+            margin-bottom: clamp(15px, 4vh, 30px);
+            animation: floatHeart 3s ease-in-out infinite;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Hati Utama - TEGAK (tidak miring) */
+        .heart {
+            position: relative;
+            width: min(120px, 30vw);
+            height: min(110px, 28vw);
+            background: #ff1744;
+            transform: scale(0);
+            animation: heartBeat 2.5s ease-in-out forwards;
+            box-shadow: 0 0 60px rgba(255, 23, 68, 0.6), 0 0 120px rgba(255, 23, 68, 0.3);
+            border-radius: 50% 50% 0 0;
+            transform-origin: center bottom;
+            /* Hati berbentuk tegak */
+            clip-path: path('M50,30 A20,20,0,0,1,90,30 A20,20,0,0,1,50,80 A20,20,0,0,1,10,30 A20,20,0,0,1,50,30');
+        }
+
+        /* Versi lebih sederhana menggunakan pseudo elements */
+        .heart-simple {
+            position: relative;
+            width: min(120px, 30vw);
+            height: min(110px, 28vw);
+            transform: scale(0);
+            animation: heartBeat 2.5s ease-in-out forwards;
+            transform-origin: center;
+        }
+
+        .heart-simple::before,
+        .heart-simple::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: min(60px, 15vw);
+            height: min(95px, 24vw);
+            background: #ff1744;
+            border-radius: 60px 60px 0 0;
+            box-shadow: 0 0 60px rgba(255, 23, 68, 0.4);
+        }
+
+        .heart-simple::before {
+            left: min(60px, 15vw);
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .heart-simple::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+            border-radius: 60px 60px 0 0;
+        }
+
+        /* Glow effect di tengah */
+        .heart-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(30px, 8vw);
+            height: min(30px, 8vw);
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: glowPulse 1.5s ease-in-out infinite;
+            opacity: 0;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.7; }
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(0); opacity: 0; }
+            15% { transform: scale(1.3); opacity: 1; }
+            30% { transform: scale(0.9); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(0.95); }
+            75% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== HEART BEAT ANIMATION (Continuous) ===== */
+        .heart-beating {
+            animation: heartBeatContinuous 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeatContinuous {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(0.95); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Partikel hati kecil */
+        .heart-particles {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: clamp(14px, 3vw, 20px);
+            animation: particleFly 2.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes particleFly {
+            0% { 
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== PERTANYAAN ===== */
+        .question-container {
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 2.8s;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2.8rem);
+            color: #ff6b8a;
+            text-shadow: 0 0 30px rgba(255, 107, 138, 0.3);
+            margin-bottom: clamp(15px, 3vh, 25px);
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .question-text span {
+            color: #ffb7c5;
+            display: block;
+            font-size: clamp(1rem, 2.8vw, 1.8rem);
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(15px, 5vw, 30px);
+            flex-wrap: wrap;
+            position: relative;
+            min-height: clamp(60px, 12vh, 80px);
+            padding: 10px 0;
+            width: 100%;
+        }
+
+        .btn-answer {
+            padding: clamp(10px, 2vh, 14px) clamp(20px, 5vw, 40px);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: clamp(80px, 20vw, 120px);
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff6b8a, #ff1744);
+            color: white;
+            box-shadow: 0 4px 25px rgba(255, 23, 68, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #666, #444);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            transition: all 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-no:active {
+            transform: scale(0.92);
+        }
+
+        /* Posisi tombol No saat berpindah */
+        .btn-no-moving {
+            position: fixed !important;
+            z-index: 100 !important;
+        }
+
+        /* ===== EFEK SAAT KLIK IYA ===== */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: clamp(20px, 5vw, 30px);
+            animation: confettiFall 3s ease-in forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ===== RESPONSIF ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px 10px 20px;
+                justify-content: center;
+            }
+            
+            .heart-container {
+                width: min(160px, 40vw);
+                height: min(160px, 40vw);
+                margin-bottom: 15px;
+            }
+            
+            .heart-simple {
+                width: min(100px, 25vw);
+                height: min(90px, 22vw);
+            }
+            
+            .heart-simple::before,
+            .heart-simple::after {
+                width: min(50px, 12.5vw);
+                height: min(78px, 19vw);
+            }
+            
+            .heart-simple::before {
+                left: min(50px, 12.5vw);
+            }
+            
+            .button-group {
+                gap: 15px;
+                min-height: 70px;
+                padding: 8px 0;
+            }
+            
+            .btn-answer {
+                padding: 10px 16px;
+                font-size: 0.8rem;
+                min-width: 70px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .heart-container {
+                width: min(130px, 35vw);
+                height: min(130px, 35vw);
+            }
+            
+            .heart-simple {
+                width: min(80px, 20vw);
+                height: min(72px, 18vw);
+            }
+            
+            .heart-simple::before,
+            .heart-simple::after {
+                width: min(40px, 10vw);
+                height: min(62px, 15.5vw);
+            }
+            
+            .heart-simple::before {
+                left: min(40px, 10vw);
+            }
+            
+            .btn-answer {
+                padding: 8px 12px;
+                font-size: 0.7rem;
+                min-width: 60px;
+            }
+            
+            .button-group {
+                gap: 10px;
+                min-height: 60px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .heart-container {
+                width: min(130px, 30vh);
+                height: min(130px, 30vh);
+                margin-bottom: 10px;
+            }
+            
+            .heart-simple {
+                width: min(90px, 20vh);
+                height: min(80px, 18vh);
+            }
+            
+            .heart-simple::before,
+            .heart-simple::after {
+                width: min(45px, 10vh);
+                height: min(70px, 15.5vh);
+            }
+            
+            .heart-simple::before {
+                left: min(45px, 10vh);
+            }
+            
+            .question-text {
+                font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+                margin-bottom: 10px;
+            }
+            
+            .btn-answer {
+                padding: 8px 14px;
+                font-size: 0.75rem;
+                min-width: 60px;
+            }
+        }
+
+        /* Animasi loading page */
+        .page-enter {
+            animation: pageEnter 0.8s ease forwards;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Tombol No dalam keadaan disabled */
+        .btn-no:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .btn-yes:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Additional glow ring */
+        .heart-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(160px, 40vw);
+            height: min(160px, 40vw);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 23, 68, 0.1);
+            animation: ringPulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .heart-ring:nth-child(2) {
+            width: min(190px, 48vw);
+            height: min(190px, 48vw);
+            animation-delay: 0.5s;
+            border-color: rgba(255, 23, 68, 0.05);
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+        }
+    </style>
 </head>
-<body class="pink-theme">
+<body>
+    <!-- Bintang -->
+    <div class="stars" id="stars"></div>
 
-    <div class="overlay-elements" id="overlay"></div>
+    <div class="container page-enter">
+        <!-- Animasi Hati -->
+        <div class="heart-container" id="heartContainer">
+            <!-- Ring animasi -->
+            <div class="heart-ring"></div>
+            <div class="heart-ring"></div>
+            
+            <!-- Hati tegak -->
+            <div class="heart-simple" id="heart"></div>
+            
+            <!-- Glow effect -->
+            <div class="heart-glow"></div>
+            
+            <!-- Partikel -->
+            <div class="heart-particles" id="heartParticles"></div>
+        </div>
 
-    <main class="main-content">
-        <section class="hero">
-            <div class="glass-header">
-                <h1 class="glow-text">Hello, Hana! 🌸</h1>
-                <p class="tagline">"Si mungil 146cm kesayangan yang kalau BT harus dikirim video kucing."</p>
-                <div class="status-badges">
-                    <span><i class="fas fa-calendar-heart"></i> 27 Februari</span>
-                    <span><i class="fas fa-eye"></i> -1.75 Eyes</span>
-                </div>
+        <!-- Pertanyaan -->
+        <div class="question-container">
+            <div class="question-text">
+                Apakah Sultan cowo wibu<br>ganteng dan baik?
+                <span>❤️ Untuk Vika tercinta ❤️</span>
             </div>
-        </section>
 
-        <section class="info-grid">
-            <div class="card mood-card" data-tilt>
-                <div class="card-icon"><i class="fas fa-face-angry"></i></div>
-                <h3>Mood Tracker</h3>
-                <p>Ngambekan? Iya. Tapi tenang, kuncinya cuma satu: <strong>Jangan ditinggal!</strong></p>
+            <div class="button-group" id="buttonGroup">
+                <button class="btn-answer btn-yes" id="btnYes" onclick="answerYes()">Iya 💕</button>
+                <button class="btn-answer btn-no" id="btnNo" onclick="answerNo()">Tidak 😤</button>
             </div>
+        </div>
+    </div>
 
-            <div class="card diet-card">
-                <div class="card-icon"><i class="fas fa-utensils"></i></div>
-                <h3>Flavor Palette</h3>
-                <p>Suka Dimsum, Sate, dan Matcha. <br> <span class="warning">ANTI DUREN ❌</span></p>
-            </div>
+    <script>
+        // ===== BINTANG =====
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = Math.min(80, Math.floor(window.innerWidth / 8));
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                star.style.width = (2 + Math.random() * 3) + 'px';
+                star.style.height = star.style.width;
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
 
-            <div class="card rules-card">
-                <div class="card-icon"><i class="fas fa-ban"></i></div>
-                <h3>The Red Lines</h3>
-                <ul>
-                    <li><i class="fas fa-no-smoking"></i> NO SMOKING!</li>
-                    <li><i class="fas fa-comment-slash"></i> No Short Texts</li>
-                    <li><i class="fas fa-clock"></i> Bangunin Subuh!</li>
-                </ul>
-            </div>
-        </section>
+        // ===== HEART BEAT CONTINUOUS =====
+        const heart = document.getElementById('heart');
+        setTimeout(() => {
+            heart.classList.add('heart-beating');
+        }, 2700);
 
-        <section class="cat-section">
-            <h2 class="section-title">The Three Guardians 🐾</h2>
-            <div class="cat-gallery">
-                <div class="cat-item">
-                    <div class="cat-circle">K</div>
-                    <span>Kiko</span>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-circle">P</div>
-                    <span>Poni</span>
-                </div>
-                <div class="cat-item">
-                    <div class="cat-circle">G</div>
-                    <span>Gemoy</span>
-                </div>
-            </div>
-            <p class="cat-note">Kirim video kucing lucu kalau dia lagi bete!</p>
-        </section>
+        // ===== PARTIKEL HATI =====
+        function createHeartParticles() {
+            const container = document.getElementById('heartParticles');
+            const emojis = ['❤️', '💕', '💗', '💖', '✨', '🌸'];
+            const count = Math.min(25, Math.floor(window.innerWidth / 15));
+            
+            setTimeout(() => {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    const angle = Math.random() * 360;
+                    const distance = 70 + Math.random() * 130;
+                    const tx = Math.cos(angle * Math.PI / 180) * distance;
+                    const ty = Math.sin(angle * Math.PI / 180) * distance - 50;
+                    
+                    particle.style.setProperty('--tx', tx + 'px');
+                    particle.style.setProperty('--ty', ty + 'px');
+                    particle.style.animationDelay = (Math.random() * 0.8) + 's';
+                    particle.style.fontSize = (14 + Math.random() * 20) + 'px';
+                    
+                    container.appendChild(particle);
+                }
+            }, 600);
+        }
 
-        <section class="vibe-section">
-            <div class="glass-card">
-                <h3>Current Vibe <i class="fas fa-music"></i></h3>
-                <p>Lagu Jawa & Film Asmara Gen Z Specialist</p>
-                <div class="music-player-mock">
-                    <div class="bar-container">
-                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        setTimeout(createHeartParticles, 2500);
 
-        <footer class="secret-footer">
-            <div class="code-box">
-                <span class="label">Secret Key:</span>
-                <span class="code">280230</span>
-            </div>
-            <p class="nature-lover"><i class="fas fa-mountain"></i> Lover of Nature & Pink Aesthetics</p>
-        </footer>
-    </main>
+        // ===== TOMBOL TIDAK (Pindah acak) =====
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const buttonGroup = document.getElementById('buttonGroup');
 
-    <a href="index.html" class="floating-back">
-        <i class="fas fa-arrow-left"></i>
-    </a>
+        let noClickCount = 0;
+        let isNoMoving = false;
 
-    <script src="page2.js"></script>
+        function getSafePosition() {
+            const containerRect = buttonGroup.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            const yesRect = btnYes.getBoundingClientRect();
+            
+            const margin = 15;
+            const btnWidth = btnRect.width;
+            const btnHeight = btnRect.height;
+            
+            const maxX = window.innerWidth - btnWidth - margin;
+            const maxY = window.innerHeight - btnHeight - margin;
+            const minX = margin;
+            const minY = margin;
+            
+            let bestX, bestY, bestDist = 0;
+            
+            for (let i = 0; i < 50; i++) {
+                const testX = minX + Math.random() * (maxX - minX);
+                const testY = minY + Math.random() * (maxY - minY);
+                
+                const centerX = testX + btnWidth/2;
+                const centerY = testY + btnHeight/2;
+                const yesCenterX = yesRect.left + yesRect.width/2;
+                const yesCenterY = yesRect.top + yesRect.height/2;
+                
+                const dx = centerX - yesCenterX;
+                const dy = centerY - yesCenterY;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                
+                if (dist > 100 && dist > bestDist) {
+                    bestDist = dist;
+                    bestX = testX;
+                    bestY = testY;
+                }
+            }
+            
+            if (bestDist < 100) {
+                const positions = [
+                    {x: margin, y: margin},
+                    {x: maxX, y: margin},
+                    {x: margin, y: maxY},
+                    {x: maxX, y: maxY}
+                ];
+                
+                let maxDist = 0;
+                for (const pos of positions) {
+                    const dx = pos.x + btnWidth/2 - (yesRect.left + yesRect.width/2);
+                    const dy = pos.y + btnHeight/2 - (yesRect.top + yesRect.height/2);
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist > maxDist) {
+                        maxDist = dist;
+                        bestX = pos.x;
+                        bestY = pos.y;
+                    }
+                }
+            }
+            
+            return { x: Math.max(minX, Math.min(maxX, bestX)), y: Math.max(minY, Math.min(maxY, bestY)) };
+        }
+
+        function answerNo() {
+            if (isNoMoving) return;
+            noClickCount++;
+            
+            btnNo.style.transform = 'scale(0.85)';
+            setTimeout(() => {
+                btnNo.style.transform = 'scale(1)';
+            }, 150);
+
+            const pos = getSafePosition();
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = pos.x + 'px';
+            btnNo.style.top = pos.y + 'px';
+            btnNo.style.transform = 'scale(1)';
+            btnNo.style.zIndex = '100';
+            
+            btnNo.classList.add('btn-no-moving');
+
+            const texts = ['Tidak 😤', 'Coba lagi 🙄', 'Salah dong 😅', 'Ayo yang bener 😘', 'Gak boleh gitu 😠', 'Kamu ngeselin 😂'];
+            if (noClickCount < texts.length) {
+                btnNo.textContent = texts[noClickCount];
+            } else {
+                btnNo.textContent = 'Hmm... 😜';
+            }
+
+            const scale = 1 + (noClickCount * 0.03);
+            btnYes.style.transform = `scale(${Math.min(scale, 1.5)})`;
+            
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+
+        // ===== TOMBOL IYA =====
+        function answerYes() {
+            if (btnYes.disabled) return;
+            
+            btnYes.disabled = true;
+            btnNo.disabled = true;
+            btnYes.style.opacity = '0.7';
+            btnNo.style.opacity = '0.5';
+            btnNo.style.pointerEvents = 'none';
+
+            createConfetti();
+
+            document.querySelector('.question-text').innerHTML = `
+                Yay! 😍<br>
+                <span style="font-size: 1.2rem; color: #ffb7c5;">
+                    Vika memang yang terbaik! 💖
+                </span>
+            `;
+
+            // Hati berkilau lebih
+            const heartEl = document.getElementById('heart');
+            heartEl.style.boxShadow = '0 0 80px rgba(255,23,68,0.8), 0 0 160px rgba(255,23,68,0.4)';
+            heartEl.style.animation = 'heartBeatContinuous 0.6s ease-in-out 3';
+
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 100, 50, 100, 50]);
+            }
+
+            setTimeout(() => {
+                window.location.href = 'page3.html';
+            }, 3000);
+        }
+
+        // ===== CONFETTI =====
+        function createConfetti() {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            document.body.appendChild(celebration);
+
+            const emojis = ['❤️', '💕', '💗', '💖', '🌸', '🌺', '✨', '⭐', '🎉', '🎊'];
+            const count = Math.min(60, Math.floor(window.innerWidth / 6));
+            
+            for (let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10%';
+                confetti.style.fontSize = (16 + Math.random() * 24) + 'px';
+                confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 1.5) + 's';
+                celebration.appendChild(confetti);
+            }
+
+            setTimeout(() => {
+                celebration.remove();
+            }, 4000);
+        }
+
+        // ===== RESET POSISI TOMBOL NO SAAT LOAD =====
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                btnNo.style.position = 'relative';
+                btnNo.style.left = 'auto';
+                btnNo.style.top = 'auto';
+                btnNo.style.zIndex = '2';
+                btnNo.classList.remove('btn-no-moving');
+            }, 300);
+        });
+
+        // ===== RESIZE HANDLER =====
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (btnNo.style.position === 'fixed') {
+                    const pos = getSafePosition();
+                    btnNo.style.left = pos.x + 'px';
+                    btnNo.style.top = pos.y + 'px';
+                }
+                
+                const starsContainer = document.getElementById('stars');
+                starsContainer.innerHTML = '';
+                createStars();
+            }, 500);
+        });
+
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                if (btnNo.style.position === 'fixed') {
+                    const pos = getSafePosition();
+                    btnNo.style.left = pos.x + 'px';
+                    btnNo.style.top = pos.y + 'px';
+                }
+            }, 500);
+        });
+
+        // ===== TOUCH EVENTS =====
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+
+        btnYes.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+    </script>
 </body>
 </html>
